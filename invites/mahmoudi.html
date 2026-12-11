@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alborz and Neecha's wedding invitation</title>
+<meta name="claude:search" content="An animated wedding invitation landing page. A dense photographic forest of mossy trunks and hanging vines covers the screen, then slowly parts to leave the invitation words alone in the clearing: the guest household's names, the couple's names in script, and the date 03.20.2027. Clicking opens an ivory details and RSVP panel. Each household gets its own link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: the forest steps aside and the words stand alone in the clearing. Tokens, type tiers and button style follow neechaandalborz.com. */
+:root{
+  --black:#0e0810; --purple-deep:#1a1018; --purple:#321a2a; --purple-2:#6a3a54;
+  --ivory:#e8e5ea; --cream:#dbd7e0; --lace:#efe9dd; --ink:#201320; --ink-soft:#564150; --stone:#867a8c;
+  --line:rgba(32,19,32,.16); --line-light:rgba(232,229,234,.26);
+  --display:"Pinyon Script","Cormorant Garamond",serif; --serif:"Cormorant Garamond",Georgia,serif;
+  --u:min(1vh,1.4vw); --spread:1; --spread-mid:1;
+  color-scheme:dark;
+}
+@media (max-width:700px){:root{--spread:2.7;--spread-mid:1.8;--spread-far:2.6}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--black);color:var(--ivory);font-family:var(--serif);font-weight:400;font-size:clamp(1.02rem,.98rem + .3vw,1.18rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+::selection{background:var(--purple-2);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.stage{position:fixed;inset:0;overflow:hidden;background:#0a0d12}
+.bg{position:absolute;inset:0;background:#0a0d12 url(assets/bg.jpg) 50% 60%/cover no-repeat;transform:scale(1);transform-origin:45% 60%;transition:transform 13s cubic-bezier(.22,.6,.2,1) .2s;will-change:transform}
+.open .bg{transform:scale(1.12)}
+.layer{position:absolute;inset:0;pointer-events:none}
+.l-back{z-index:4;transform:scale(.92);transform-origin:50% 55%;transition:transform 12s cubic-bezier(.16,.8,.3,1) .9s;will-change:transform}.open .l-back{transform:scale(1.03)}.l-front{z-index:6;transform-origin:50% 50%;transition:transform 9s cubic-bezier(.62,0,.16,1) .1s;will-change:transform}.open .l-front{transform:scale(1.45)}
+.sp{position:absolute;left:0;bottom:calc(var(--b)*1vh);height:calc(var(--h)*1vh);width:auto;max-width:none;
+  transform-origin:50% 50%;transform:translate3d(calc(var(--x0)*1vw - 50%),0,0) scaleX(var(--f,1));
+  transition:transform var(--t,6.5s) cubic-bezier(.7,0,.18,1) var(--d,0s);will-change:transform;backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
+.sp.top{bottom:auto;top:calc(var(--b)*1vh)}
+.open .sp.go{transform:translate3d(calc((50 + (var(--x1) - 50)*var(--spread))*1vw - 50%),0,0) scaleX(var(--f,1)) scale(var(--s1,1.08))}
+/* picture-frame pieces: fixed to the screen edge their cut side faces, they never move */
+.sp.edge{transition:none;transform:scaleX(var(--f,1))}.sp.eL{left:-8px}.sp.eR{left:auto;right:-8px}
+@media (max-width:700px){:root{--spread:3.4}.sp.eL{transform:translateX(-55%) scaleX(var(--f,1))}.sp.eR{transform:translateX(55%) scaleX(var(--f,1))}.sp.trunk{height:122vh}.sp.trunk.eL{transform:translateX(-26%)}.sp.trunk.eR{transform:translateX(36%)}}
+
+.glow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;transform-origin:45% 60%;transition:transform 13s cubic-bezier(.22,.6,.2,1) .2s;mix-blend-mode:screen;will-change:transform}
+.open .glow{transform:scale(1.12)}
+.glow i{position:absolute;border-radius:50%;will-change:transform,opacity;filter:blur(18px)}
+.glow .g1{left:18%;top:6%;width:62vmax;height:62vmax;background:radial-gradient(circle,rgba(255,236,190,.34) 0,rgba(255,214,170,.14) 34%,transparent 66%);animation:gd1 17s ease-in-out infinite,gp 6.5s ease-in-out infinite}
+.glow .g2{left:-10%;top:30%;width:50vmax;height:50vmax;background:radial-gradient(circle,rgba(214,186,255,.30) 0,rgba(176,140,235,.12) 38%,transparent 68%);animation:gd2 23s ease-in-out infinite,gp 8.5s ease-in-out -3s infinite}
+.glow .g3{right:-12%;top:20%;width:46vmax;height:46vmax;background:radial-gradient(circle,rgba(255,226,214,.24) 0,rgba(240,190,225,.1) 40%,transparent 68%);animation:gd3 29s ease-in-out infinite,gp 7.5s ease-in-out -5s infinite}
+.glow .ray{top:-20%;width:16vmax;height:150%;border-radius:0;filter:blur(22px);transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,240,205,.30),rgba(255,230,200,.10) 45%,transparent 80%);opacity:.5}
+.glow .r1{left:30%;transform:rotate(14deg);animation:gr 11s ease-in-out infinite}
+.glow .r2{left:50%;transform:rotate(4deg);width:12vmax;animation:gr 14s ease-in-out -4s infinite}
+.glow .r3{left:66%;transform:rotate(-10deg);animation:gr 12.5s ease-in-out -8s infinite}
+@keyframes gd1{0%,100%{transform:translate(0,0)}50%{transform:translate(9vmax,6vmax)}}
+@keyframes gd2{0%,100%{transform:translate(0,0)}50%{transform:translate(10vmax,-7vmax)}}
+@keyframes gd3{0%,100%{transform:translate(0,0)}50%{transform:translate(-9vmax,8vmax)}}
+@keyframes gp{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes gr{0%,100%{opacity:.18}50%{opacity:.62}}
+.clearing{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 50% 58% at 50% 50%,rgba(8,6,14,.58) 0,rgba(8,6,14,.3) 60%,transparent 100%);opacity:0;transition:opacity 3s cubic-bezier(.45,0,.55,1) 3s}
+.open .clearing{opacity:1}
+/* fireflies */
+.flies{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 3.5s cubic-bezier(.45,0,.55,1) 3s}
+.open .flies{opacity:1}
+.fly{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle,#fffbe0 0,var(--c) 38%,transparent 72%);box-shadow:0 0 calc(var(--s)*2.2) calc(var(--s)*.5) var(--c);
+  animation:drift var(--dur) ease-in-out infinite alternate,twinkle var(--tw) ease-in-out infinite;animation-delay:var(--dl),var(--dl)}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.reset,.reset *{transition:none!important}
+
+.enter{position:absolute;left:50%;top:50%;z-index:9;transform:translate(-50%,-50%);width:min(64vw,240px);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;color:var(--ivory);
+  font:600 1.1rem/1 var(--serif);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;
+  background:radial-gradient(circle,rgba(150,128,185,.40) 0%,rgba(120,98,160,.24) 34%,rgba(100,80,140,.09) 60%,rgba(100,80,140,0) 74%);
+  text-shadow:0 1px 10px rgba(20,10,30,.85),0 0 2px rgba(20,10,30,.9);
+  opacity:0;animation:enterIn 1.6s ease .3s forwards,breathe 3.6s ease-in-out 1.9s infinite;transition:opacity .9s ease,transform .9s ease}
+.enter:focus-visible{outline:1px solid var(--ivory);outline-offset:6px}
+.enter.gone{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.6);pointer-events:none;transition:opacity 1s cubic-bezier(.5,0,.75,0),transform 1.2s cubic-bezier(.5,0,.75,0)}
+@keyframes enterIn{to{opacity:1}}
+@keyframes breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+.card{position:absolute;inset:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:0;padding:24px 20px;text-align:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.4s cubic-bezier(.33,0,.2,1),transform 1.6s cubic-bezier(.16,1,.3,1);transition-delay:calc(3.8s + var(--i,0)*.4s)}
+.open .reveal{opacity:1;transform:none}
+
+.lead{font:400 1.1rem/1.4 var(--serif);color:rgba(232,229,234,.78)}
+.names{font:500 clamp(1.7rem,4.4vw,2.6rem)/1.2 var(--serif);letter-spacing:.01em;color:var(--ivory);margin:4px 0 12px;max-width:22ch;text-wrap:balance}
+.couple{font:400 clamp(2.6rem,9.5vw,5.4rem)/1.15 var(--display);color:var(--ivory);margin:20px 0 0;max-width:100%;text-wrap:balance}
+.wedding{font:500 clamp(1.5rem,4vw,2.3rem)/1.2 var(--serif);letter-spacing:.01em;color:var(--ivory);margin-top:4px}
+.rule{width:4rem;height:1px;border:0;background:var(--purple-2);margin:32px 0 24px}
+.date{margin:57px 0 0;font:500 1.2rem/1.2 var(--serif);letter-spacing:.3em;padding-left:.3em;font-variant-numeric:tabular-nums}
+.venue{font:400 1.1rem/1.5 var(--serif);color:rgba(232,229,234,.78);margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.85rem 2.1rem;font:600 .8rem/1.3 var(--serif);text-transform:uppercase;letter-spacing:.26em;text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.btn--light{background:var(--ivory);color:var(--purple-deep);border:1px solid var(--ivory)}
+.btn--light:hover{background:transparent;color:var(--ivory)}
+.btn--solid{background:var(--purple);color:var(--ivory);border:1px solid var(--purple)}
+.btn--solid:hover{background:var(--purple-deep);border-color:var(--purple-deep)}
+.btn--outline{background:transparent;color:var(--purple);border:1px solid var(--purple)}
+.btn--outline:hover{background:var(--purple);color:var(--ivory)}
+.open .card .btn.reveal{animation:ctaGlow 4.4s cubic-bezier(.45,0,.55,1) calc(3.8s + var(--i,0)*.4s + 1.2s) infinite both}
+@keyframes ctaGlow{0%{box-shadow:0 0 0 0 rgba(236,222,255,0)}50%{box-shadow:0 0 26px 3px rgba(236,222,255,.42),0 0 60px 8px rgba(190,160,235,.2)}100%{box-shadow:0 0 0 0 rgba(236,222,255,0)}}
+.card .btn b{font-weight:600}.card .btn{margin-top:40px;max-width:100%;text-align:center;min-height:4.4rem;padding:.9rem 2.6rem;line-height:1.7}
+.card .btn.reveal{transform:none;transition:opacity 1.8s cubic-bezier(.45,0,.55,1),background-color .35s ease,color .35s ease,border-color .35s ease;transition-delay:calc(3.8s + var(--i,0)*.4s),0s,0s,0s}
+.card .btn--light{background:rgba(232,229,234,.82);border-color:rgba(232,229,234,.9);color:var(--ink)}
+.card .btn--light:hover,.card .btn--light:focus-visible{background:var(--ivory);border-color:var(--ivory);color:var(--purple-deep)}
+
+.tiny{position:fixed;z-index:9;bottom:12px;left:12px;font:400 1rem var(--serif);color:rgba(232,229,234,.6);background:none;border:0;cursor:pointer;padding:8px}
+.tiny:hover{color:var(--ivory)}
+.badge{position:fixed;z-index:9;top:12px;right:16px;font:400 1rem var(--serif);color:rgba(232,229,234,.6)}
+
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(14,8,16,.84)}
+.sheet.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel{width:min(600px,100%);max-height:92dvh;overflow:auto;background:var(--ivory);color:var(--ink);padding:48px 32px 32px;position:relative;color-scheme:light}
+.panel h2{font:500 clamp(1.9rem,5vw,2.4rem)/1.1 var(--serif);letter-spacing:.01em;text-wrap:balance}
+.panel .rule{margin:16px 0 32px;background:var(--purple-2);opacity:.6}
+.eyebrow{font:600 .82rem/1 var(--serif);text-transform:uppercase;letter-spacing:.3em;color:var(--stone);margin:40px 0 16px}
+.x{position:absolute;top:8px;right:8px;width:48px;height:48px;font:400 1.8rem var(--serif);color:var(--ink);background:none;border:0;cursor:pointer}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 32px}
+dt{font:600 .82rem/1.9 var(--serif);text-transform:uppercase;letter-spacing:.3em;color:var(--stone)}
+dd{font:500 1.2rem/1.5 var(--serif)}
+.order{list-style:none;padding:0;display:grid;gap:8px}
+.order li{display:flex;justify-content:space-between;gap:24px;font:500 1.2rem/1.5 var(--serif)}
+.order span:last-child{color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+fieldset{border:0;padding:0;margin-bottom:24px;min-width:0}
+legend{font:500 1.4rem/1.2 var(--serif);margin-bottom:12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{flex:1 1 180px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px 16px;cursor:pointer;font:500 1.1rem var(--serif)}
+.opts input{accent-color:var(--purple);width:18px;height:18px}
+.opts label:has(input:checked){background:var(--purple);border-color:var(--purple);color:var(--ivory)}
+.opts label:has(input:checked) input{accent-color:var(--ivory)}
+textarea{width:100%;min-height:88px;background:var(--cream);color:var(--ink);border:1px solid var(--line);padding:12px 16px;font:400 1.1rem/1.5 var(--serif);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font:400 1.05rem/1.5 var(--serif);color:var(--ink-soft);margin-top:16px}
+.host li{list-style:none;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;font:500 1.2rem var(--serif)}
+.host code{font:400 .95rem var(--serif);color:var(--ink-soft);display:block;word-break:break-all}
+</style>
+</head>
+<body>
+
+
+<div class="stage" id="stage">
+  <div class="bg"></div>
+  <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i></div>
+  <div class="clearing"></div>
+  <div class="flies" id="flies"></div>
+
+  <button class="enter" id="enter" type="button" aria-label="Enter the invitation">Enter</button>
+  <main class="card">
+    <p class="lead reveal" style="--i:0">You</p>
+    <h2 class="names reveal" style="--i:1" id="names"></h2>
+    <p class="lead reveal" style="--i:2">are invited to</p>
+    <h1 class="couple reveal" style="--i:3">Alborz &amp; Neecha&rsquo;s</h1>
+    <p class="wedding reveal" style="--i:4">Wedding</p>
+    <p class="date reveal" style="--i:5">03.20.2027</p>
+    <p class="venue reveal" style="--i:6">Vaughan Estate &middot; Toronto</p>
+    <a class="btn btn--light reveal" style="--i:7" id="open" href="https://neechaandalborz.com" target="_blank" rel="noopener"><span>RSVP by<br><b id="by"></b></span></a>
+  </main>
+
+  <div class="layer l-back" id="back"></div>
+  <div class="layer l-front" id="front"></div>
+</div>
+
+<button class="tiny" id="replay" type="button">Replay</button>
+
+<script>
+/* ---------- Edit these ---------- */
+const CONFIG = {
+  siteUrl: "https://neechaandalborz.com", // where the button goes (RSVP and all the details live there)
+  rsvpBy: "January 20th"                   // shown on the button, e.g. "January 15, 2027"
+};
+/* One entry per household. The key is the link ending: this page's address + #key.
+   label = what shows on the card (optional, otherwise the names are joined). people = one RSVP line each. */
+const GUEST = {"people": ["Maryam Mahmoudi"]};
+/* --------------------------------- */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage = $("stage");
+
+/* the leafy gateway: whole trees fill the screen, then part to the sides to reveal the forest behind */
+let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function sprite(parent, o){
+  const el = new Image(); el.alt = ""; el.draggable = false; el.decoding = "async"; el.src = o.src;
+  el.className = "sp" + (o.go ? " go" : "") + (o.edge ? " edge e" + o.edge : "") + (o.top ? " top" : "") + (o.cls ? " " + o.cls : "");
+  el.style.cssText = `--x0:${o.x0};--x1:${o.x1 ?? o.x0};--h:${o.h};--b:${o.b};--f:${o.f || 1};--d:${o.d || 0}s;--t:${o.t || 6.5}s;--s1:${o.s || 1.08}`;
+  parent.appendChild(el); return el;
+}
+const front = $("front"), back = $("back");
+const TREES = ["assets/c_g1.webp", "assets/c_g2.webp"];
+/* cover at load: a few clean silhouettes per side + hanging ivy, all leave outward */
+const left  = [[3, -46], [12, -36], [21, -42], [31, -30], [41, -24]];
+const right = [[97, 146], [88, 136], [79, 142], [69, 130], [59, 124]];
+[...left, ...right].forEach(([x0, x1], i) => {
+  sprite(front, { src: TREES[i % 2], go: true, x0, x1, h: 150 + R() * 26, b: -40 - R() * 12, f: i % 3 === 0 ? -1 : 1,
+    d: .15 + R() * 1.0, t: 6.2 + R() * 1.0, s: 1.06 + R() * .08 });
+});
+[[10, -14], [30, -8], [50, -34], [70, 112], [90, 118]].forEach(([x0, x1], i) => {
+  sprite(front, { src: "assets/c_v12.webp", go: true, top: true, x0, x1, h: 70 + R() * 20, b: -6, f: i % 2 ? -1 : 1,
+    d: .3 + R() * .8, t: 6.2, s: 1.04 });
+});
+/* frame pieces that stay: sharp, cut edges anchored to the screen edge */
+sprite(back, { src: "assets/c_e4.webp", cls: "trunk", x0: 0, h: 146, b: -14, edge: "L" });
+sprite(back, { src: "assets/c_t1.webp", cls: "trunk", x0: 0, h: 142, b: -16, edge: "R" });
+sprite(back, { src: "assets/c_t3.webp", x0: 0, h: 44, b: -3, top: true, edge: "L" });
+sprite(back, { src: "assets/c_t3.webp", x0: 0, h: 38, b: -3, top: true, edge: "R", f: -1 });
+
+/* fireflies */
+const flies = $("flies"), COL = ["#ffe9a0", "#ffd9ec", "#e6d4ff", "#fff4c2", "#cfeeff"];
+for (let i = 0; i < 34; i++){
+  const d = document.createElement("i"); d.className = "fly";
+  d.style.cssText = `--x:${(R() * 100).toFixed(1)}%;--y:${(8 + R() * 84).toFixed(1)}%;--s:${(3 + R() * 6).toFixed(1)}px;--c:${COL[i % 5]};` +
+    `--dx:${((R() - .5) * 90).toFixed(0)}px;--dy:${((R() - .7) * 110).toFixed(0)}px;--dur:${(7 + R() * 9).toFixed(1)}s;--tw:${(2.4 + R() * 3.6).toFixed(1)}s;--dl:-${(R() * 12).toFixed(1)}s`;
+  flies.appendChild(d);
+}
+
+/* open / replay */
+let openTimer;
+const enterBtn = $("enter");
+function gate(){            /* back to the closed forest with the Enter glow */
+  clearTimeout(openTimer);
+  stage.classList.add("reset"); stage.classList.remove("open"); void stage.offsetWidth; stage.classList.remove("reset");
+  enterBtn.classList.remove("gone"); enterBtn.style.animation = "none"; void enterBtn.offsetWidth; enterBtn.style.animation = "";
+}
+function play(){            /* the guest pressed Enter */
+  enterBtn.classList.add("gone");
+  clearTimeout(openTimer);
+  openTimer = setTimeout(() => { stage.classList.add("open"); }, reduce ? 0 : 500);
+}
+const imgs = [...document.querySelectorAll(".sp")];
+const bgImg = new Image(); bgImg.src = "assets/bg.jpg";
+enterBtn.onclick = play;
+$("replay").onclick = () => { gate(); setTimeout(play, 400); };
+
+/* guests */
+const first = n => n.split(" ")[0];
+const nameOf = g => g.label || joinNames(g.people.map(first));
+const joinNames = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " & " + a[a.length - 1];
+const guest = GUEST;
+$("names").textContent = nameOf(guest);
+$("open").href = CONFIG.siteUrl; $("by").textContent = CONFIG.rsvpBy;
+</script>
+</body>
+</html>
